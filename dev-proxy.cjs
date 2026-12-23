@@ -62,7 +62,9 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const headers = {};
+  const headers = {
+    "User-Agent": req.headers["user-agent"] || "UFSCar-Planner/1.6.0",
+  };
   if (req.headers.authorization) {
     headers.Authorization = req.headers.authorization;
   }
