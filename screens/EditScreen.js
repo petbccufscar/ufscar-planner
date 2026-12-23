@@ -16,7 +16,7 @@ import {
   View,
 } from "react-native";
 import { ScrollView as DefaultScrollView } from "react-native";
-import DateTimePickerModal from "react-native-modal-datetime-picker";
+import DateTimePickerModal from "../components/DateTimePickerModal";
 import {
   IconButton,
   Menu,

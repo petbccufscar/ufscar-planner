@@ -1,5 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import {
+  FlatList as RNFlatList,
+  Platform,
   Text,
   View,
   Pressable,
@@ -14,7 +16,9 @@ import {
   weekDaysNames,
 } from "../helpers/helper";
 import { EventCards } from "./EventCards";
-import { FlatList } from "react-native-bidirectional-infinite-scroll";
+import {
+  FlatList as BidirectionalFlatList,
+} from "react-native-bidirectional-infinite-scroll";
 import { MaterialIcons } from "@expo/vector-icons";
 
 function floorDate2Date(date) {
@@ -272,6 +276,10 @@ export default function Agenda(props) {
   const [loadedMonth, setLoadedMonth] = useState(
     () => initialMonths(selectedDate),
   );
+  const [webMonth, setWebMonth] = useState(() => ({
+    month: selectedDate.getMonth(),
+    year: selectedDate.getFullYear(),
+  }));
   const [canLoadMonths, setCanLoadMonths] = useState(false);
   const monthListRef = useRef();
   const shouldCenterSelectedMonth = useRef(false);
@@ -279,6 +287,10 @@ export default function Agenda(props) {
   const msetOpen = (value) => {
     if (value) {
       setLoadedMonth(initialMonths(selectedDate));
+      setWebMonth({
+        month: selectedDate.getMonth(),
+        year: selectedDate.getFullYear(),
+      });
       shouldCenterSelectedMonth.current = true;
     }
     setCanLoadMonths(false);
@@ -316,8 +328,74 @@ export default function Agenda(props) {
   };
 
   if (open) {
+    if (Platform.OS === "web") {
+      return <View
+        style={{ flex: 1, backgroundColor: colors.primaryContainer }}
+      >
+        <View style={webCalendarStyles.header}>
+          <TouchableOpacity
+            onPress={() => setWebMonth(prevMonth)}
+            style={webCalendarStyles.navButton}
+            accessibilityLabel="Mês anterior"
+          >
+            <MaterialIcons
+              name="chevron-left"
+              size={28}
+              color={colors.onPrimaryContainer}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              const today = new Date();
+              setSelectedDate(today);
+              setWebMonth({
+                month: today.getMonth(),
+                year: today.getFullYear(),
+              });
+            }}
+            style={webCalendarStyles.todayButton}
+          >
+            <Text
+              style={[
+                webCalendarStyles.todayText,
+                { color: colors.onPrimaryContainer },
+              ]}
+            >
+              Hoje
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setWebMonth(nextMonth)}
+            style={webCalendarStyles.navButton}
+            accessibilityLabel="Próximo mês"
+          >
+            <MaterialIcons
+              name="chevron-right"
+              size={28}
+              color={colors.onPrimaryContainer}
+            />
+          </TouchableOpacity>
+        </View>
+        <RenderMonthCalendar
+          marked={marked}
+          open={open}
+          setOpen={msetOpen}
+          colors={colors}
+          selectedDate={selectedDate}
+          setSelectedDate={setSelectedDate}
+          year={webMonth.year}
+          month={webMonth.month}
+        />
+        <TouchableOpacity
+          onPress={() => setOpen(false)}
+          style={{ alignItems: "center", justifyContent: "center", padding: 20 }}
+        >
+          <MaterialIcons name="expand-less" size={24} color={colors.primary} />
+        </TouchableOpacity>
+      </View>;
+    }
     return <View style={{ flex: 1, backgroundColor: colors.primaryContainer }}>
-      <FlatList
+      <BidirectionalFlatList
         ref={monthListRef}
         onStartReached={loadAtStart}
         onStartReachedThreshold={
@@ -531,6 +609,29 @@ function RenderMonthCalendar(props) {
   </View>;
 }
 
+const webCalendarStyles = StyleSheet.create({
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    paddingTop: 12,
+  },
+  navButton: {
+    padding: 8,
+    borderRadius: 999,
+  },
+  todayButton: {
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 16,
+  },
+  todayText: {
+    fontSize: 14,
+    fontWeight: "bold",
+  },
+});
+
 export function AgendaList(props) {
   const items = props.items;
   const selectedDate = props.selectedDate;
@@ -568,13 +669,13 @@ export function AgendaList(props) {
       setChangedByController(false);
       setLastDate(selectedDate);
       setDaysToRender({});
-      flatlistRef.current.scrollToIndex({ index: 0 });
+      flatlistRef.current?.scrollToOffset?.({ offset: 0, animated: false });
     }
   }, [changedByController]);
   useEffect(() => {
     setLastDate(selectedDate);
     setDaysToRender({});
-    flatlistRef.current.scrollToIndex({ index: 0 });
+    flatlistRef.current?.scrollToOffset?.({ offset: 0, animated: false });
   }, [items]);
 
   if (Object.keys(daysToRender).length === 0) {
@@ -584,13 +685,19 @@ export function AgendaList(props) {
   const _viewabilityConfig = {
     itemVisiblePercentThreshold: 0,
   };
+  const ListComponent = Platform.OS === "web" ?
+    RNFlatList :
+    BidirectionalFlatList;
+  const nativeOnlyProps = Platform.OS === "web" ?
+    {} :
+    { showDefaultLoadingIndicators: true };
   return (
-    <FlatList
+    <ListComponent
       onEndReached={loadAtEnd}
       ref={flatlistRef}
       onViewableItemsChanged={_onViewableItemsChanged.current}
       keyExtractor={(_, index) => index.toString()}
-      showDefaultLoadingIndicators={true}
+      {...nativeOnlyProps}
       contentContainerStyle={{ flexGrow: 1 }}
       style={{ backgroundColor: colors.surface1 }}
       viewabilityConfig={_viewabilityConfig}
@@ -603,6 +710,6 @@ export function AgendaList(props) {
           items={daysToRender}
         />
       }
-    ></FlatList>
+    ></ListComponent>
   );
 }
