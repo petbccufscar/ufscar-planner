@@ -2,8 +2,9 @@ import Constants, { ExecutionEnvironment } from "expo-constants";
 import { Platform } from "react-native";
 
 const notificationsUnavailable =
+  Platform.OS === "web" ||
   Platform.OS === "android" &&
-  Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+    Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
 let notifications;
 const emptySubscription = {

@@ -58,6 +58,7 @@ module.exports = {
       ],
     },
     web: {
+      bundler: "metro",
       favicon: "./assets/favicon.png",
     },
     packagerOpts: {

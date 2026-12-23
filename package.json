@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@expo-google-fonts/roboto-condensed": "^0.2.2",
+    "@expo/metro-runtime": "~6.1.2",
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "8.4.4",
@@ -54,6 +55,7 @@
     "lodash.debounce": "^4.0.8",
     "mathjs": "^10.0.0",
     "react": "19.1.0",
+    "react-dom": "19.1.0",
     "react-native": "0.81.5",
     "react-native-bidirectional-infinite-scroll": "^0.3.3",
     "react-native-calendars": "^1.1283.0",
@@ -72,6 +74,7 @@
     "react-native-text-ticker": "^1.14.0",
     "react-native-toast-message": "^2.1.1",
     "react-native-vector-icons": "^8.1.0",
+    "react-native-web": "^0.21.0",
     "react-native-worklets": "0.5.1",
     "react-redux": "^9.2.0",
     "redux": "^5.0.1",

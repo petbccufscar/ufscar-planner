@@ -49,15 +49,17 @@ import {
   setNotificationHandler,
 } from "./helpers/notifications";
 
-Sentry.init({
-  dsn: "https://c1a9d3d02d424eaa91ee720bd5225f83@o4505104445079552.ingest.sentry.io/4505104464805888",
-  enabled: !__DEV__,
-  debug: __DEV__,
-  dist: Application.nativeBuildVersion,
-  release: Constants.expoConfig.android.package +
-    "@" + Constants.expoConfig.version +
-    "+" + Constants.expoConfig.android.versionCode.toString(),
-});
+if (Platform.OS !== "web") {
+  Sentry.init({
+    dsn: "https://c1a9d3d02d424eaa91ee720bd5225f83@o4505104445079552.ingest.sentry.io/4505104464805888",
+    enabled: !__DEV__,
+    debug: __DEV__,
+    dist: Application.nativeBuildVersion,
+    release: Constants.expoConfig.android.package +
+      "@" + Constants.expoConfig.version +
+      "+" + Constants.expoConfig.android.versionCode.toString(),
+  });
+}
 
 if (
   Platform.OS === "android" &&
@@ -115,7 +117,11 @@ export default function App() {
       </SafeAreaProvider>
     );
   } catch (error) {
-    Sentry.captureException(error);
+    if (Platform.OS !== "web") {
+      Sentry.captureException(error);
+    } else {
+      console.error(error);
+    }
   }
 }
 

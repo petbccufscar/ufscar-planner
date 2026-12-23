@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, Image } from "react-native";
+import { Text, Image, Platform } from "react-native";
 import mapIconPath from "../assets/icons/maps.png";
 
 export const formatDate = (dataFormatar) => {
@@ -189,4 +189,6 @@ export function SIGA(props) {
   </Text>;
 }
 
-export const mapIconURI = Image.resolveAssetSource(mapIconPath).uri;
+export const mapIconURI = Platform.OS === "web" ?
+  mapIconPath :
+  Image.resolveAssetSource(mapIconPath).uri;
