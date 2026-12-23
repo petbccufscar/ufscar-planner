@@ -4,9 +4,9 @@ import { Image,
   LayoutAnimation,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
   Linking } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { TextInput, useTheme } from "react-native-paper";
 import { Dropdown } from "react-native-paper-dropdown";
 import { updateUser } from "../redux/actions/userActions";
