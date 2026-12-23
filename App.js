@@ -2,7 +2,13 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useRef } from "react";
-import { AppRegistry, Platform, UIManager, View } from "react-native";
+import {
+  AppRegistry,
+  Platform,
+  UIManager,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import { Provider as PaperProvider } from "react-native-paper";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
@@ -133,6 +139,9 @@ function Loader() {
   }, [dispatch, eventsSt]);
   const user = useSelector((state) => state.user).user;
   const themeConfig = useSelector((state) => state.theme);
+  const { width } = useWindowDimensions();
+  const isWeb = Platform.OS === "web";
+  const isWideWeb = isWeb && width > 540;
 
   let theme = themeConfig.isDark ?
     CombinedDarkThemes[themeConfig.themeIdx] :
@@ -148,9 +157,8 @@ function Loader() {
   if (!fontsLoaded) {
     return <View style={{ flex: 1, backgroundColor: "#E8243C" }} />;
   }
-  return (
+  const appContent =
     <>
-      <StatusBar style={themeConfig.isDark ? "light" : "dark"} />
       <PaperProvider theme={theme}>
         <NavigationContainer theme={theme}>
           <HomeStackRoutes.Navigator
@@ -272,6 +280,47 @@ function Loader() {
         </NavigationContainer>
       </PaperProvider>
       <Toast bottomOffset={20} text1NumberOfLines={2} />
+    </>;
+
+  if (isWeb) {
+    return (
+      <>
+        <StatusBar style={themeConfig.isDark ? "light" : "dark"} />
+        <View
+          style={{
+            flex: 1,
+            width: "100%",
+            alignItems: "center",
+            backgroundColor: theme.colors.surface2,
+          }}
+        >
+          <View
+            style={[
+              {
+                flex: 1,
+                width: "100%",
+                maxWidth: 540,
+                overflow: "hidden",
+                backgroundColor: theme.colors.surface1,
+              },
+              isWideWeb && {
+                borderLeftWidth: 1,
+                borderRightWidth: 1,
+                borderColor: theme.colors.surfaceVariant,
+              },
+            ]}
+          >
+            {appContent}
+          </View>
+        </View>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <StatusBar style={themeConfig.isDark ? "light" : "dark"} />
+      {appContent}
     </>
   );
 }

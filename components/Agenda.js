@@ -125,6 +125,7 @@ const calendarCellStyles = StyleSheet.create({
   touchable: {
     width: "14.28%",
     aspectRatio: 1,
+    maxHeight: 52,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -134,6 +135,8 @@ const calendarCellStyles = StyleSheet.create({
   circle: {
     width: "80%",
     aspectRatio: 1,
+    maxWidth: 40,
+    maxHeight: 40,
     borderRadius: 999,
     overflow: "hidden",
     alignItems: "center",

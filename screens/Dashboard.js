@@ -3,7 +3,6 @@ import { useNavigation } from "@react-navigation/core";
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTheme } from "react-native-paper";
-import { widthPercentageToDP as wp } from "react-native-responsive-screen";
 import { useDispatch, useSelector } from "react-redux";
 import ScrollView from "./../components/ScrollView";
 import Progress from "../components/Progress";
@@ -64,12 +63,13 @@ export default function Dashboard() {
       alignItems: "center",
     },
     squareBtn: {
+      flex: 1,
+      maxWidth: 180,
+      height: 108,
       flexDirection: "column",
       borderRadius: 10,
       backgroundColor: theme.colors.surface,
       padding: 5,
-      width: wp("35%"),
-      height: wp("26%"),
       alignItems: "center",
       justifyContent: "center",
     },
@@ -77,6 +77,7 @@ export default function Dashboard() {
       width: "100%",
       flexDirection: "row",
       justifyContent: "space-evenly",
+      gap: 12,
       paddingTop: 10,
     },
     smallBtnText: {

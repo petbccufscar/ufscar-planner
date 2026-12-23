@@ -2,10 +2,6 @@ import { MaterialIcons } from "@expo/vector-icons";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useTheme } from "react-native-paper";
-import {
-  heightPercentageToDP as hp,
-  widthPercentageToDP as wp,
-} from "react-native-responsive-screen";
 import { useDispatch, useSelector } from "react-redux";
 import { ConfigSemester } from "../screens/dashboardScreens/Config";
 import { Portal, Dialog, Button } from "react-native-paper";
@@ -192,9 +188,9 @@ export default function Progress() {
 
 const styles = StyleSheet.create({
   content: {
-    width: wp("85%"),
+    width: "100%",
     alignSelf: "center",
-    paddingTop: hp("5%"),
+    paddingTop: 24,
   },
 
   container: {

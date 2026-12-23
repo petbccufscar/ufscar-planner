@@ -4,6 +4,7 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -12,9 +13,11 @@ import { FontAwesome } from "@expo/vector-icons";
 import { ColorPicker, fromHsv } from "react-native-color-picker";
 import { BWFont } from "../helpers/ExpressionHelper";
 import { Dialog, Button, Portal, useTheme } from "react-native-paper";
-import {
-  widthPercentageToDP as wp,
-} from "react-native-responsive-screen";
+
+function getSquareSize(windowWidth) {
+  const effectiveWidth = Math.min(windowWidth, 540);
+  return Math.max(32, Math.min(Math.round(effectiveWidth * 0.085), 42));
+}
 
 export function Gradient(props) {
   let color = [];
@@ -74,13 +77,15 @@ export function Gradient(props) {
 }
 
 export function SelGradSquare(props) {
+  const { width } = useWindowDimensions();
+  const squareSize = getSquareSize(width);
   const [state, setState] = [props.state, props.setState];
   const styles = StyleSheet.create({
     square: {
       alignItems: "center",
       justifyContent: "center",
-      width: wp("8.5%"),
-      height: wp("8.5%"),
+      width: squareSize,
+      height: squareSize,
       borderRadius: 8,
       ...props.style || {},
     },
@@ -111,6 +116,8 @@ function normalizeHexColor(color) {
 
 export function PickerGradSquare(props) {
   const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const squareSize = getSquareSize(width);
   const [state, setState] = [props.state, props.setState];
   const [openColorDialog, setOpenColorDialog] = useState(false);
   const [webColor, setWebColor] = useState(
@@ -121,8 +128,8 @@ export function PickerGradSquare(props) {
     square: {
       alignItems: "center",
       justifyContent: "center",
-      width: wp("8.5%"),
-      height: wp("8.5%"),
+      width: squareSize,
+      height: squareSize,
       borderRadius: 8,
       borderWidth: isNaN(state) ? 1 : 0,
       ...props.style || {},

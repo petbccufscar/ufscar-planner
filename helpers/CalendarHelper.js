@@ -32,8 +32,8 @@ export const dayComponentHeight = wp("100%") / 7;
 // É a barra da semana
 export function Days(props) {
   const theme = useTheme();
-  const width = props.width ?? weekBall;
-  const height = props.height ?? weekBall;
+  const width = props.width ?? 28;
+  const height = props.height ?? 28;
   let days = [];
   const week = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
@@ -58,8 +58,9 @@ export function Days(props) {
       backgroundColor: theme.colors.primaryContainer,
     },
     dias: {
-      width: hourWidth,
-      height: hourHeight,
+      flex: 1,
+      minHeight: 62,
+      paddingVertical: 6,
       backgroundColor: "transparent",
       alignItems: "center",
       justifyContent: "center",
