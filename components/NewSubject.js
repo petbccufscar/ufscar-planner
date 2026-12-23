@@ -15,16 +15,19 @@ import { TouchableOpacity } from "react-native";
 import { magic } from "../helpers/ExpressionHelper";
 
 export default function NewSubject({ route, navigation }) {
-  const type = route.params.type;
+  const taskParam = route.params?.task;
+  const safeTask = taskParam || { mean: "", frequency: "", grade: {} };
+  const safeGrade = safeTask.grade || {};
+  const type = route.params?.type || "editMean";
   const meanExpression =
     type == "editMean" ?
-      route.params.task.mean || "" :
-      route.params.task.frequency || "";
+      safeTask.mean || "" :
+      safeTask.frequency || "";
 
   const [meanDict, setMeanDict] = useState(
     type == "editMean" ?
-      route.params.task.grade.mean || magic({}, meanExpression).dict :
-      route.params.task.grade.frequency || magic({}, meanExpression).dict,
+      safeGrade.mean || magic({}, meanExpression).dict :
+      safeGrade.frequency || magic({}, meanExpression).dict,
   );
 
   const [meanExpressionArray, setMeanExpressionArray] = useState([]);
@@ -95,6 +98,12 @@ export default function NewSubject({ route, navigation }) {
   }
 
   useEffect(() => {
+    if (!taskParam) {
+      navigation.replace("BottomNav");
+    }
+  }, [taskParam, navigation]);
+
+  useEffect(() => {
     prepareFormula();
   }, [meanExpression]);
 
@@ -104,19 +113,19 @@ export default function NewSubject({ route, navigation }) {
     if (type == "editMean") {
       params = {
         mean: meanExpressionArray.join(""),
-        frequency: route.params.task.frequency || "",
+        frequency: safeTask.frequency || "",
         grade: {
-          frequency: route.params.task.grade.frequency || {},
+          frequency: safeGrade.frequency || {},
           mean: meanDict,
         },
       };
     } else if (type == "editFrequency") {
       params = {
-        mean: route.params.task.mean || "",
+        mean: safeTask.mean || "",
         frequency: meanExpressionArray.join(""),
         grade: {
           frequency: meanDict,
-          mean: route.params.task.grade.mean || {},
+          mean: safeGrade.mean || {},
         },
       };
     }
@@ -166,6 +175,9 @@ export default function NewSubject({ route, navigation }) {
       return false;
     }
   };
+  if (!taskParam) {
+    return null;
+  }
   return (
     <ScrollView
       contentContainerStyle={[

@@ -63,9 +63,10 @@ export default function App() {
       setAcontecendoAgora(aux3);
     }
   }
-  setInterval(calculateAcontecendoAgora, 60 * 1000);
   useEffect(() => {
     calculateAcontecendoAgora();
+    const intervalId = setInterval(calculateAcontecendoAgora, 60 * 1000);
+    return () => clearInterval(intervalId);
   }, [items]);
 
   const styles = StyleSheet.create({

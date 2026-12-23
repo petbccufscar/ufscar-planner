@@ -1,4 +1,7 @@
-import { NavigationContainer } from "@react-navigation/native";
+import {
+  getStateFromPath,
+  NavigationContainer,
+} from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect, useRef } from "react";
@@ -76,6 +79,60 @@ if (
 
 const HomeStackRoutes = createStackNavigator();
 
+const webLinking = {
+  prefixes: [],
+  config: {
+    screens: {
+      Welcome: "boas-vindas",
+      BottomNav: {
+        screens: {
+          HomeTab: {
+            screens: {
+              Home: "",
+            },
+          },
+          CalendarTab: {
+            screens: {
+              Calendar: "planner",
+            },
+          },
+          Dashboard: {
+            screens: {
+              Task: "menu",
+            },
+          },
+          RestaurantTab: {
+            screens: {
+              RestaurantMenu: "ru",
+            },
+          },
+        },
+      },
+      Event: "atividade",
+      EditScreen: "editar",
+      RestaurantNotice: "ru/aviso",
+      Subject: "media",
+      Configurações: "configuracoes",
+      AboutUs: "sobre",
+      Links: "links",
+      Contato: "contato",
+      Eventos: "eventos",
+      Materias: "materias",
+      Notas: "notas",
+      Frequencia: "frequencia",
+      Siga: "siga",
+      RuSync: "ru/saldo",
+    },
+  },
+  getStateFromPath: (path, options) => {
+    const isWelcome = store.getState().user?.user?.welcome;
+    if (isWelcome && path !== "/boas-vindas") {
+      return getStateFromPath("/boas-vindas", options);
+    }
+    return getStateFromPath(path, options);
+  },
+};
+
 setNotificationHandler({
   handleNotification: async() => ({
     shouldPlaySound: true,
@@ -111,6 +168,20 @@ export default function App() {
         notificationListener.current?.remove();
         responseListener.current?.remove();
       };
+    }, []);
+
+    useEffect(() => {
+      const nav = globalThis.navigator;
+      if (
+        Platform.OS === "web" &&
+        !__DEV__ &&
+        nav &&
+        "serviceWorker" in nav
+      ) {
+        nav.serviceWorker.register("/sw.js").catch(() => {
+          // Ignore service worker registration failures in restricted contexts.
+        });
+      }
     }, []);
 
     return (
@@ -160,7 +231,10 @@ function Loader() {
   const appContent =
     <>
       <PaperProvider theme={theme}>
-        <NavigationContainer theme={theme}>
+        <NavigationContainer
+          theme={theme}
+          linking={isWeb ? webLinking : undefined}
+        >
           <HomeStackRoutes.Navigator
             initialRouteName={user.welcome ? "Welcome" : "BottomNav"}
             screenOptions={() => ({
@@ -205,7 +279,7 @@ function Loader() {
               name="RestaurantNotice"
               component={RestaurantNotice}
               options={({ route }) => ({
-                title: route.params.title,
+                title: route.params?.title || "Aviso",
               })}
             />
             <HomeStackRoutes.Screen

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import {
+  Platform,
   RefreshControl,
   StyleSheet,
   Text,
@@ -18,7 +19,7 @@ import {
   floorDate,
 } from "../helpers/helper";
 import { MaterialIcons } from "@expo/vector-icons";
-import { useTheme } from "react-native-paper";
+import { IconButton, useTheme } from "react-native-paper";
 import { Foundation } from "@expo/vector-icons";
 import RestaurantTicket from "../components/RestaurantTicket";
 import { updateCardapio } from "../redux/actions/restaurantActions";
@@ -357,7 +358,24 @@ export default function Wallet() {
         {(
           <>
             <TouchableOpacity onPress={() => Linking.openURL("https://www.proad.ufscar.br/pt-br/servicos/restaurante-universitario")} style={styles.cardapioView}>
-              <Text style={styles.cardapioText}>Cardápio</Text>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Text style={styles.cardapioText}>Cardápio</Text>
+                {Platform.OS === "web" &&
+                  <IconButton
+                    icon="refresh"
+                    iconColor={theme.colors.primary}
+                    disabled={refreshing}
+                    onPress={() => setRefreshing(true)}
+                    accessibilityLabel="Atualizar cardápio"
+                  />
+                }
+              </View>
               <Text style={styles.cardapioSubText}>
                 {restaurant.updatedAt ?
                   `Informações obtidas pela última em ${formatDateWithHour(

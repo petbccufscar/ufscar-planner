@@ -60,6 +60,10 @@ module.exports = {
     web: {
       bundler: "metro",
       favicon: "./assets/favicon.png",
+      lang: "pt-BR",
+      themeColor: "#E8243C",
+      description:
+        "Organização acadêmica, notas, frequência e cardápio do RU da UFSCar.",
     },
     packagerOpts: {
       sourceExts: [

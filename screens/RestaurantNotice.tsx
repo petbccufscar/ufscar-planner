@@ -2,6 +2,8 @@ import React, { StyleSheet, View, Text } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import ScrollView from "../components/ScrollView";
 import { useTheme } from "react-native-paper";
+import { useSelector } from "react-redux";
+import { RootState } from "../redux/reducers";
 import { AppTheme } from "../theme/Themes";
 
 /**
@@ -35,7 +37,10 @@ type Props = NativeStackScreenProps<RootStackParamList, "RestaurantNotice">;
  */
 export default function RestaurantNotice({ route }: Props) {
   const theme = useTheme<AppTheme>();
-  const { content } = route.params;
+  const cachedContent = useSelector(
+    (state: RootState) => state.restaurant.weekMenu?.notice?.content,
+  );
+  const content = route.params?.content ?? cachedContent ?? "";
 
   const styles = StyleSheet.create({
     background: {

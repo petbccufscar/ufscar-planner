@@ -11,6 +11,7 @@
     "upload:prod": "URL=https://petbcc.ufscar.br SIGNING_KEY_ID=v1prodmiguel PLANNER_CHANNEL=production node upload.cjs",
     "proxy:web": "node dev-proxy.cjs",
     "web:proxy": "EXPO_PUBLIC_SAGUI_API_URL=http://localhost:8082/sagui-api EXPO_PUBLIC_RU_API_URL=http://localhost:8082/ru_api expo start --web",
+    "build:web": "expo export --platform web && node scripts/inject-pwa-precache.cjs",
     "test": "jest"
   },
   "jest": {

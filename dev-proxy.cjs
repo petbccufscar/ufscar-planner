@@ -1,10 +1,17 @@
 const http = require("http");
 const https = require("https");
 
-const HOST = "127.0.0.1";
+const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT) || 8082;
 const DEFAULT_ORIGIN = "http://localhost:8081";
-const LOCAL_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const LOCAL_ORIGIN_RE = new RegExp(
+  "^https?://(" +
+    "localhost|127\\.0\\.0\\.1|" +
+    "10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|" +
+    "192\\.168\\.\\d{1,3}\\.\\d{1,3}|" +
+    "172\\.(1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}" +
+    ")(:\\d+)?$",
+);
 
 const ROUTES = {
   "/sagui-api/siga/deferimento":

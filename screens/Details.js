@@ -17,11 +17,15 @@ import ScrollView from "../components/ScrollView";
 import { withPreventDoubleClick } from "../helpers/withPreventDoubleClick";
 
 export default function Details({ route, navigation }) {
-  let task = { ...route.params.task };
+  const paramTask = route.params?.task;
+  let task = paramTask ? { ...paramTask } : {};
 
   const items = useSelector((state) => state.events).events;
 
-  task = items.find((e) => e.id == task.id) || {};
+  task = task.id != null ?
+    items.find((e) => e.id == task.id) || {} :
+    {};
+  const hasValidTask = task.id != null;
 
   const isSubject = task.is_subject || false;
   const weekly = task.weekly;
@@ -52,6 +56,12 @@ export default function Details({ route, navigation }) {
     "Sexta-feira",
     "Sábado",
   ];
+
+  useEffect(() => {
+    if (!hasValidTask) {
+      navigation.replace("BottomNav");
+    }
+  }, [hasValidTask, navigation]);
 
   useEffect(() => {
     navigation.setOptions({
@@ -203,6 +213,9 @@ export default function Details({ route, navigation }) {
     },
   });
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  if (!hasValidTask) {
+    return null;
+  }
   return (
     <View style={styles.container}>
       <ScrollView>

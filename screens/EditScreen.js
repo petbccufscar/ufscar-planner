@@ -9,6 +9,7 @@ import {
 import React, { useEffect, useState } from "react";
 import {
   Linking,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -29,13 +30,19 @@ import ScrollPicker from "../components/ScrollPicker";
 import Toast from "react-native-toast-message";
 import { useDispatch, useSelector } from "react-redux";
 import { getTime } from "../helpers/ExpressionHelper";
-import { formatDate, formatDateWithHour, minimum } from "../helpers/helper";
+import {
+  defaultTask,
+  formatDate,
+  formatDateWithHour,
+  minimum,
+} from "../helpers/helper";
 import { addEvent, updateEvent } from "../redux/actions/eventActions";
 import { PickerGradSquare, SelGradSquare } from "../components/Gradient";
 import ScrollView from "../components/ScrollView";
 
 export default function EditScreen({ route, navigation }) {
-  let task = { ...route.params.task };
+  const initialTask = route.params?.task || defaultTask;
+  let task = { ...initialTask };
   //boleano
   const [isSubject] = useState(task.is_subject || false);
   const [weekly, setWeekly] = useState(task.weekly || false);
@@ -1463,15 +1470,27 @@ export default function EditScreen({ route, navigation }) {
 
           <View style={{ height: 10 }}></View>
 
-          {notifications.map((notification, index) =>
-            <NotificationRender
-              key={index}
-              index={index}
-              notification={notification}
-            />)}
-          <BotaoAdicionarQueAbreUmDialogo
-            setState={setOpenNotificationDialog}
-          />
+          {Platform.OS === "web" ?
+            <Text
+              style={{
+                color: colors.onSurfaceVariant,
+                paddingHorizontal: 10,
+              }}
+            >
+              Lembretes locais agendados não estão disponíveis na versão web.
+            </Text> :
+            <>
+              {notifications.map((notification, index) =>
+                <NotificationRender
+                  key={index}
+                  index={index}
+                  notification={notification}
+                />)}
+              <BotaoAdicionarQueAbreUmDialogo
+                setState={setOpenNotificationDialog}
+              />
+            </>
+          }
         </View>
 
         <HorarioDialog weekly={weekly} />
