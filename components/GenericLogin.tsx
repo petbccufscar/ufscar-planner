@@ -78,6 +78,7 @@ export default function GenericLogin(props: GenericLoginProps) {
     },
     pssdRow: {
       flexDirection: "row",
+      width: "100%",
     },
     description: {
       padding: 20,
@@ -121,6 +122,7 @@ export default function GenericLogin(props: GenericLoginProps) {
         style={{
           flexDirection: "row",
           alignItems: "center",
+          alignSelf: "stretch",
           marginBottom: 5,
           marginTop: 10,
           marginLeft: 20,
@@ -150,6 +152,7 @@ export default function GenericLogin(props: GenericLoginProps) {
         style={{
           flexDirection: "row",
           alignItems: "center",
+          alignSelf: "stretch",
           marginBottom: 5,
           marginTop: 10,
           marginLeft: 20,

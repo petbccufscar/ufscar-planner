@@ -60,13 +60,14 @@ export function Task(props) {
       overflow: "hidden",
       alignItems: "flex-start",
       marginVertical: 10,
-      // width: '100%',
+      width: "100%",
     },
     square: {
       // height: "100%",
       // flex: 1,
       width: 10,
       height: "100%",
+      alignSelf: "stretch",
       // backgroundColor: "#55BCF6", // Definir como passar a cor da tarefa
       //marginRight: 10,
     },
@@ -148,6 +149,7 @@ export function Task(props) {
                 ...styles.itemTaskSubject,
                 alignSelf: "flex-start",
                 flex: 1,
+                marginRight: 10,
               }}
             >
               {task.name}
@@ -274,6 +276,7 @@ export function EventCards(props) {
     square: {
       width: 10,
       height: "100%",
+      alignSelf: "stretch",
     },
     itemTaskSubject: {
       fontSize: 22,
@@ -294,7 +297,7 @@ export function EventCards(props) {
     },
     atumalaca: {
       padding: 10,
-
+      flex: 1,
       flexShrink: 1,
     },
     iconView: {
@@ -403,16 +406,18 @@ export function EventRender(props) {
       borderRadius: 10,
       overflow: "hidden",
       alignItems: "flex-start",
-      margin: 10,
+      marginVertical: 10,
       width: "100%",
     },
     square: {
       width: 10,
       height: "100%",
+      alignSelf: "stretch",
     },
     itemTaskSubject: {
       fontSize: 22,
       color: theme.colors.onSurfaceVariant,
+      flex: 1,
     },
     itemDate: {
       fontSize: 14,
@@ -428,6 +433,7 @@ export function EventRender(props) {
     atumalaca: {
       padding: 10,
       paddingLeft: hasCheck ? 5 : 10,
+      flex: 1,
       flexShrink: 1,
     },
     iconView: {
@@ -516,12 +522,13 @@ export function NotaRender(props) {
       borderRadius: 10,
       overflow: "hidden",
       alignItems: "flex-start",
-      margin: 10,
+      marginVertical: 10,
       width: "100%",
     },
     square: {
       width: 10,
       height: "100%",
+      alignSelf: "stretch",
     },
     atumalaca: {
       padding: 10,
@@ -550,7 +557,7 @@ export function NotaRender(props) {
       fontSize: 16,
       color: colors.onSurfaceVariant,
       maxWidth: "90%",
-      overflow: "scroll",
+      flexShrink: 1,
     },
     campoicon: {
       marginRight: 5,
@@ -818,7 +825,7 @@ export function FreqRender(props) {
     card: {
       flex: 1,
       backgroundColor: colors.surface,
-      margin: 20,
+      marginVertical: 10,
       padding: 20,
       borderRadius: 10,
       width: "100%",

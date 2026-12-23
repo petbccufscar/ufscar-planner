@@ -114,12 +114,14 @@ export default function SubjectScreen() {
         flexDirection: "row",
       }}
     >
-      <View style={{ flexDirection: "row" }}>
+      <View style={{ flexDirection: "row", flex: 1 }}>
         <Searchbar
           placeholder="Buscar"
           onChangeText={onChangeSearch}
           value={searchQuery}
           style={{
+            flex: 1,
+            paddingRight: 36,
             elevation: 0,
             borderRadius: 10,
             backgroundColor: colors.surface,
