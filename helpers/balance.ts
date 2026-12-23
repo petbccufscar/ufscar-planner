@@ -2,6 +2,7 @@ import { Dispatch } from "redux";
 import { UpdateUserAction, updateUser } from "../redux/actions/userActions";
 import { User } from "../redux/types/user";
 import * as SecureStore from "expo-secure-store";
+import { RU_BALANCE_URL } from "./apiUrls";
 
 /**
  * Define o token no SecureStore.
@@ -41,8 +42,6 @@ async function getRuAuthToken(): Promise<string | null> {
     return null;
   }
 }
-
-const URL = "https://sistemas.ufscar.br/sagui-api/integracoes/pwacesso/consultar-saldo";
 
 type SaldoResponse = {
   saldo: number,
@@ -107,7 +106,7 @@ export async function tryGetBalanceWithToken(
 ): Promise<number | BalanceErr> {
   const headers = { Authorization: "Basic " + token };
   try {
-    const response = await fetch(URL, { headers });
+    const response = await fetch(RU_BALANCE_URL, { headers });
     if (response.status == 200) {
       try {
         const saldo = await response.json() as SaldoResponse;

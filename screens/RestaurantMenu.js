@@ -25,6 +25,7 @@ import { updateCardapio } from "../redux/actions/restaurantActions";
 import { useNetInfo } from "@react-native-community/netinfo";
 import { isBalanceSyncEnabled, tryGetBalance } from "../helpers/balance";
 import { updateUser } from "../redux/actions/userActions";
+import { RU_MENU_URL, RU_NOTICE_URL } from "../helpers/apiUrls";
 
 
 export default function Wallet() {
@@ -135,14 +136,14 @@ export default function Wallet() {
   let respostaAPI = [];
 
   async function noticeDoRU() {
-    const response = await fetch("https://petbcc.ufscar.br/ru_api/notice");
+    const response = await fetch(RU_NOTICE_URL);
     if (!response.ok) { return null; }
     const data = await response.json();
     return data;
   }
 
   async function apiDoRU(date, isLunch) {
-    const response = await fetch("https://petbcc.ufscar.br/ru_api/");
+    const response = await fetch(RU_MENU_URL);
     respostaAPI = await response.json();
     var tzoffset = new Date().getTimezoneOffset() * 60000;
     const searchDate = new Date(date - tzoffset).toISOString()

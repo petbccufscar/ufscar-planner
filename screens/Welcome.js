@@ -378,6 +378,7 @@ function ScreenTwo({ setPage }) {
       </Text>
 
       <TextInput
+        value={username}
         onChangeText={setUsername}
         style={styles.textInput}
         placeholder="CPF ou RA"
@@ -385,6 +386,7 @@ function ScreenTwo({ setPage }) {
       />
       <View style={styles.pssdRow}>
         <TextInput
+          value={pssw}
           secureTextEntry={!visible}
           onChangeText={setPssw}
           style={styles.textInput}

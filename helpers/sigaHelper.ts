@@ -1,5 +1,6 @@
 import { Detail, SubjectDescription } from "../redux/types/task";
 import { Buffer } from "buffer";
+import { SIGA_DEFERIMENTO_URL } from "./apiUrls";
 
 enum WeekdaySiga {
   DOMINGO = "DOMINGO",
@@ -124,8 +125,6 @@ export function mapSigaSubject(s: SigaSubject): SubjectDescription | null {
   };
 }
 
-const SIGA_URL = "https://sistemas.ufscar.br/sagui-api/siga/deferimento";
-
 /** Resposta OK da API de deferimento do Sagui */
 type SigaApiOk = {
   data: SigaSubject[],
@@ -191,7 +190,7 @@ export async function fetchSigaSubjects(
     Accept: "application/json",
   };
   try {
-    const response = await fetch(SIGA_URL, { headers });
+    const response = await fetch(SIGA_DEFERIMENTO_URL, { headers });
     if (response.status == 200) {
       try {
         const sigaResponse = await response.json() as SigaResponse;
